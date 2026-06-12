@@ -29,18 +29,18 @@ public abstract class ServerboundContainerButtonClickPacketMixin {
     @Final
     private int buttonId;
 
-    @Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(value = "TAIL"))
-    private void wrapConstructor(FriendlyByteBuf friendlyByteBuf, CallbackInfo ci) {
-        // It's not easy to replace the original readByte call, so just move to the start and read again.
-        friendlyByteBuf.readerIndex(1);
-        containerId = friendlyByteBuf.readInt();
-        buttonId = friendlyByteBuf.readInt();
-    }
-
-    @WrapMethod(method = "write")
-    private void wrapWrite(FriendlyByteBuf friendlyByteBuf, Operation<Void> original) {
-        friendlyByteBuf.writeInt(containerId);
-        friendlyByteBuf.writeInt(buttonId);
-    }
+//    @Inject(method = "<init>(Lnet/minecraft/network/FriendlyByteBuf;)V", at = @At(value = "TAIL"))
+//    private void wrapConstructor(FriendlyByteBuf friendlyByteBuf, CallbackInfo ci) {
+//        // It's not easy to replace the original readByte call, so just move to the start and read again.
+//        friendlyByteBuf.readerIndex(1);
+//        containerId = friendlyByteBuf.readInt();
+//        buttonId = friendlyByteBuf.readInt();
+//    }
+//
+//    @WrapMethod(method = "write")
+//    private void wrapWrite(FriendlyByteBuf friendlyByteBuf, Operation<Void> original) {
+//        friendlyByteBuf.writeInt(containerId);
+//        friendlyByteBuf.writeInt(buttonId);
+//    }
 
 }

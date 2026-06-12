@@ -13,3 +13,6 @@
 /neoforge/build/
 /neoforge/build/classes/java/main/
 /neoforge/run/
+/forge/.gradle/
+/forge/run/
+/forge/build/
